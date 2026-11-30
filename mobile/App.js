@@ -33,6 +33,7 @@ import { usePushToken } from './src/hooks/usePushToken';
 import { useState } from 'react';
 import MessageBankScreen from './src/screens/MessageBankScreen';
 import MembersScreen from './src/screens/MembersScreen';
+import useTimezoneSync from './src/hooks/useTimezoneSync';
 
 let Stack = createNativeStackNavigator();
 
@@ -60,6 +61,7 @@ function Root() {
   let [splashDone, setSplashDone] = useState(false);
 
   usePushToken(user); // ← registers for push once the app is up
+  useTimezoneSync(user);
 
   if (loading || !fontsLoaded) {
     return <LoadingScreen />;
