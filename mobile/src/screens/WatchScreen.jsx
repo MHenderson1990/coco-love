@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import {
   View, Text, StyleSheet, ActivityIndicator, Pressable, ScrollView, Alert,
@@ -56,7 +56,7 @@ function Thumb({ item, size, colors, big }) {
   );
 }
 
-export default function WatchScreen({ navigation }) {
+export default function WatchScreen({ navigation, route }) {
   let { colors } = useTheme();
   let { width } = useWindowDimensions();
   let [videos, setVideos] = useState([]);
@@ -112,6 +112,18 @@ export default function WatchScreen({ navigation }) {
       Alert.alert('Could not open this video', err.response?.data?.error || 'Try again in a moment.');
     }
   }
+
+  // Home sends us here with an item to open
+  useEffect(() => {
+    let id = route?.params?.openId;
+    if (!id || busy) return;
+    let item = all.find((i) => i._id === id);
+    if (!item) return;
+    navigation.setParams({ openId: undefined });
+    setSection(item.kind);
+    setSeeAll(null);
+    open(item);
+  }, [route?.params?.openId, busy, videos, audio]);
 
   return (
     <SafeAreaView style={[styles.wrap, { backgroundColor: 'transparent' }]} edges={['top']}>

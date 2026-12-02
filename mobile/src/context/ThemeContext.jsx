@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { Platform } from 'react-native';
+import { Platform, AppState } from 'react-native';
 import { PALETTES } from '../theme/palettes';
 import { useAuth } from './AuthContext';
 import * as userApi from '../api/user';
+import * as authApi from '../api/auth';
 import { PHOTO_KEYS } from '../theme/photos';
 import { ExtensionStorage } from '@bacons/apple-targets';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -34,6 +35,25 @@ export function ThemeProvider({ children }) {
       }
       setThemeReady(true);
     }
+  }, [user?._id]);
+
+    // pick up theme changes made on another device when the app comes back to the foreground
+  useEffect(() => {
+    if (!user?._id) return undefined;
+    let sub = AppState.addEventListener('change', async (state) => {
+      if (state !== 'active') return;
+      try {
+        let res = await authApi.getMe();
+        let p = (res?.user || res)?.preferences;
+        if (!p) return;
+        if (p.colorPalette && PALETTES[p.colorPalette]) setPaletteState(p.colorPalette);
+        if (p.theme) setModeState(p.theme);
+        if (p.background) setBackgroundState(p.background);
+      } catch (err) {
+        // offline: keep the current theme
+      }
+    });
+    return () => sub.remove();
   }, [user?._id]);
 
   async function setPalette(next) {

@@ -1,7 +1,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
-import TodayScreen from '../screens/TodayScreen';
+import HomeScreen from '../screens/HomeScreen';
 import WatchScreen from '../screens/WatchScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import FreeJournalScreen from '../screens/FreeJournalScreen';
@@ -9,7 +9,7 @@ import FreeJournalScreen from '../screens/FreeJournalScreen';
 let Tab = createBottomTabNavigator();
 
 let ICONS = {
-  Today: 'sunny-outline',
+  Home: 'home-outline',
   MyJournal: 'book-outline',
   Watch: 'play-circle-outline',
   You: 'person-outline',
@@ -41,7 +41,7 @@ export default function TabNavigator() {
         ),
       })}
     >
-      <Tab.Screen name="Today" component={TodayScreen} />
+      <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="MyJournal" component={FreeJournalScreen} options={{ tabBarLabel: 'Journal' }}/>
       <Tab.Screen name="Watch" component={WatchScreen} options={{ tabBarLabel: 'Explore' }} />
       <Tab.Screen name="You" component={ProfileScreen} />
