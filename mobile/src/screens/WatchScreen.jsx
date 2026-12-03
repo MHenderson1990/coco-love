@@ -244,7 +244,7 @@ export default function WatchScreen({ navigation, route }) {
 
 let styles = StyleSheet.create({
   wrap:     { flex: 1, paddingHorizontal: 22 },
-  title:    { fontSize: 24, fontWeight: '500', marginTop: 18, letterSpacing: -0.4 },
+  title:    { fontSize: 26, fontFamily: 'PlayfairDisplay_500Medium', marginTop: 18, letterSpacing: -0.4 },
   sub:      { fontSize: 13.5, marginTop: 5, marginBottom: 16 },
   empty:    { textAlign: 'center', marginTop: 40, fontSize: 13.5 },
   thumb:    { overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },

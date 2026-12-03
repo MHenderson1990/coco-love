@@ -246,7 +246,7 @@ export default function ProfileScreen({ navigation }) {
 let styles = StyleSheet.create({
   wrap: { flex: 1 },
   body: { paddingHorizontal: 22, paddingBottom: 30 },
-  title: { fontSize: 24, fontWeight: '500', marginTop: 18, letterSpacing: -0.4 },
+  title: { fontSize: 26, fontFamily: 'PlayfairDisplay_500Medium', marginTop: 18, letterSpacing: -0.4 },
   sub: { fontSize: 13.5, marginTop: 5, marginBottom: 18 },
   card: { borderWidth: 1, borderRadius: 15, padding: 16, marginBottom: 10, gap: 14 },
   label: { fontSize: 13.5, fontWeight: '600' },

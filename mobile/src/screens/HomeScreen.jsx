@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
-import { View, Text, StyleSheet, Pressable, ScrollView, ActivityIndicator, Alert, AppState, Share, Platform, Image } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ScrollView, ActivityIndicator, Alert, AppState, Share, Platform, Image, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -194,7 +194,6 @@ export default function HomeScreen({ navigation }) {
     try {
       let result = await userApi.checkIn();
       setMe((m) => ({ ...m, currentStreak: result.currentStreak, lastOpenedDate: new Date().toISOString() }));
-      syncWidget(affirmation?.text).catch(() => {});
       if (result.promoJustUnlocked) {
         setTimeout(() => {
           Alert.alert(
@@ -217,6 +216,11 @@ export default function HomeScreen({ navigation }) {
     checkingRef.current = true;
     handleCheckIn().finally(() => { checkingRef.current = false; });
   }, [tick, affirmation?._id]);
+
+// keep the widget on today's message (a pinned favorite still wins)
+  useEffect(() => {
+    if (affirmation?.text) syncWidget(affirmation.text).catch(() => {});
+  }, [affirmation?.text]);
 
   async function handleSave() {
     if (!affirmation) return;
