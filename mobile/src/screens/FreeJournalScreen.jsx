@@ -14,12 +14,13 @@ import { useAuth } from '../context/AuthContext';
 import * as ImagePicker from 'expo-image-picker';
 import RichText from '../components/RichText';
 import VoiceNotePlayer from '../components/VoiceNotePlayer';
+import JournalComposer from '../components/JournalComposer';
 
 
 let MOODS = ['🥹', '😢', '🤗', '😌', '🤬'];
 let MEDIA_ATTACHMENTS_ENABLED = false;
 
-export default function JournalScreen() {
+export default function JournalScreen({ navigation }) {
   let { colors } = useTheme();
   let { user } = useAuth();
   let isPaid = user?.tier === 'paid' || user?.role === 'admin';
@@ -90,29 +91,35 @@ export default function JournalScreen() {
           <Text style={[styles.title, { color: colors.ink }]}>Your journal</Text>
           <Text style={[styles.sub, { color: colors.muted }]}>Just you and your thoughts.</Text>
         </View>
-        <Pressable
-          style={[styles.newBtn, { backgroundColor: colors.accent }]}
-          onPress={() => setSheet('new')}
-        >
-          <Text style={[styles.newBtnText, { color: colors.surface }]}>+ New</Text>
-        </Pressable>
       </View>
 
-
-      <MonthFilter value={month} onChange={setMonth} />
-
-      {loading ? (
-        <ActivityIndicator color={colors.accent} style={{ marginTop: 40 }} />
-      ) : (
-        
-        <FlatList
+      <FlatList
           data={shown}
           keyExtractor={(item) => item._id}
           contentContainerStyle={styles.list}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+          showsVerticalScrollIndicator={false}
+          ListHeaderComponent={
+            <View>
+              <JournalComposer
+                colors={colors}
+                isPaid={isPaid}
+                onCreated={(entry) => setItems((prev) => [entry, ...prev])}
+                onUpgrade={() => navigation.navigate('Upgrade')}
+              />
+              <Text style={[styles.pastLabel, { color: colors.muted }]}>PAST ENTRIES</Text>
+              <MonthFilter value={month} onChange={setMonth} />
+            </View>
+          }
           ListEmptyComponent={
-            <Text style={[styles.empty, { color: colors.muted }]}>
-              Tap + New to write your first entry.
-            </Text>
+            loading ? (
+              <ActivityIndicator color={colors.accent} style={{ marginTop: 40 }} />
+            ) : (
+              <Text style={[styles.empty, { color: colors.muted }]}>
+                Your entries will show up here.
+              </Text>
+            )
           }
           renderItem={({ item }) => (
             <Pressable
@@ -149,7 +156,7 @@ export default function JournalScreen() {
             </Pressable>
           )}
         />
-      )}
+      
 
       <EntryModal
         key={sheet === 'new' ? 'new' : editingEntry?._id || 'none'}
@@ -375,6 +382,7 @@ let styles = StyleSheet.create({
   newBtn: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: 20, marginTop: 4 },
   newBtnText: { fontSize: 13, fontWeight: '700' },
   list: { gap: 9, paddingBottom: 24 },
+  pastLabel: { fontSize: 10.5, fontWeight: '700', letterSpacing: 1.3, marginTop: 22, marginBottom: 10 },
   row: { borderWidth: 1, borderRadius: 15, padding: 15 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 9 },
   date: { fontSize: 10, fontWeight: '700', letterSpacing: 1.2 },
