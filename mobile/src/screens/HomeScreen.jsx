@@ -21,6 +21,7 @@ import AnnouncementBanner from '../components/AnnouncementBanner';
 import MessageSheet from '../components/MessageSheet';
 import RichText from '../components/RichText';
 import { LINKS } from '../constants/links';
+import { loadWidgetColors } from '../theme/widgetTheme';
 
 let widgetStorage = new ExtensionStorage('group.com.coco.houseoflove');
 
@@ -87,7 +88,7 @@ function Chip({ icon, label, onPress, active, colors, iconOnly }) {
 }
 
 export default function HomeScreen({ navigation }) {
-  let { colors, todayPhoto } = useTheme();
+  let { colors } = useTheme();
   let { user } = useAuth();
   let [me, setMe] = useState(user);
   let [checking, setChecking] = useState(false);
@@ -169,14 +170,14 @@ export default function HomeScreen({ navigation }) {
       ExtensionStorage.reloadWidget();
     } else if (Platform.OS === 'android') {
       await AsyncStorage.setItem('widgetLastRevealedText', text);
-      await AsyncStorage.setItem('widgetTodayPhoto', todayPhoto || 'sky');
       let isPinned = (await AsyncStorage.getItem('widgetIsPinned')) === '1';
       if (!isPinned) await AsyncStorage.setItem('widgetAffirmationText', text);
       let displayText = isPinned ? await AsyncStorage.getItem('widgetAffirmationText') : text;
+      let { gradA, gradB } = await loadWidgetColors();
       requestWidgetUpdate({
         widgetName: 'TodayAffirmation',
         renderWidget: () => (
-          <TodayAffirmationWidget text={displayText} photoKey={todayPhoto || 'sky'} />
+          <TodayAffirmationWidget text={displayText} gradA={gradA} gradB={gradB} />
         ),
       });
     }

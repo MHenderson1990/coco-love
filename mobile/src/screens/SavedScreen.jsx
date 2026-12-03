@@ -10,6 +10,7 @@ import * as affirmationsApi from '../api/affirmations';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { requestWidgetUpdate } from 'react-native-android-widget';
 import { TodayAffirmationWidget } from '../../widgets/TodayAffirmationWidget';
+import { loadWidgetColors } from '../theme/widgetTheme';
 
 let widgetStorage = new ExtensionStorage('group.com.coco.houseoflove');
 
@@ -47,7 +48,7 @@ export default function SavedScreen({ navigation }) {
       }
       ExtensionStorage.reloadWidget();
     } else if (Platform.OS === 'android') {
-      let photoKey = (await AsyncStorage.getItem('widgetTodayPhoto')) || 'sky';
+      let { gradA, gradB } = await loadWidgetColors();
       let newText;
 
       if (pinnedId === affirmationId) {
@@ -67,7 +68,7 @@ export default function SavedScreen({ navigation }) {
 
       requestWidgetUpdate({
         widgetName: 'TodayAffirmation',
-        renderWidget: () => <TodayAffirmationWidget text={newText} photoKey={photoKey} />,
+        renderWidget: () => <TodayAffirmationWidget text={newText} gradA={gradA} gradB={gradB} />,
       });
     }
   }

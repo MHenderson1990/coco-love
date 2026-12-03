@@ -7,11 +7,6 @@ import { useAuth } from '../context/AuthContext';
 import { PALETTES, PALETTE_KEYS, BACKGROUNDS } from '../theme/palettes';
 import { usePushToken } from '../hooks/usePushToken';
 import { updateMe } from '../api/user';
-import { PHOTOS, PHOTO_KEYS } from '../theme/photos';
-import { Image } from 'react-native';
-import * as ImagePicker from 'expo-image-picker';
-import * as userApi from '../api/user';
-import { ActivityIndicator } from 'react-native';
 import { SESSION_FORM_URL } from '../constants/config';
 import { useFocusEffect } from '@react-navigation/native';
 import * as authApi from '../api/auth';
@@ -34,9 +29,9 @@ function formatTimeDisplay(hhmm) {
 }
 
 export default function ProfileScreen({ navigation }) {
-  let { colors, palette, setPalette, mode, setMode, background, setBackground, todayPhoto, setTodayPhoto } = useTheme();
+  let { colors, palette, setPalette, mode, setMode } = useTheme();
   let { user, logout } = useAuth();
-    let [streak, setStreak] = useState(user?.currentStreak ?? 0);
+  let [streak, setStreak] = useState(user?.currentStreak ?? 0);
 
   // fetch the current streak every time this tab opens, so it matches what Today just saved
   useFocusEffect(
@@ -53,31 +48,7 @@ export default function ProfileScreen({ navigation }) {
   let [notificationsEnabled, setNotificationsEnabled] = useState(true);
   let [notificationTime, setNotificationTime] = useState('11:11');
   let [showTimePicker, setShowTimePicker] = useState(false);
-  let [uploadingPhoto, setUploadingPhoto] = useState(false);
-
-  async function pickCustomPhoto() {
-    let perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) {
-      return;
-    }
-
-    let result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      quality: 0.8,
-    });
-
-    if (result.canceled || !result.assets?.length) return;
-
-    setUploadingPhoto(true);
-    try {
-      let url = await userApi.uploadTodayPhoto(result.assets[0].uri);
-      await setTodayPhoto(url);
-    } catch (err) {
-      Alert.alert('Upload failed', 'Try again in a moment.');
-    } finally {
-      setUploadingPhoto(false);
-    }
-  }
+  
 
   useEffect(() => {
     if (user) {
@@ -166,51 +137,6 @@ export default function ProfileScreen({ navigation }) {
                 </Text>
               </Pressable>
             ))}
-          </View>
-        </View>
-
-        <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
-          <Text style={[styles.label, { color: colors.ink }]}>Today photo</Text>
-                    <View style={styles.photoRow}>
-            {PHOTO_KEYS.map((key) => (
-              <Pressable
-                key={key}
-                onPress={() => setTodayPhoto(key)}
-                style={[
-                  styles.photoSwatch,
-                  { borderColor: colors.line },
-                  todayPhoto === key && { borderWidth: 3, borderColor: colors.ink },
-                ]}
-              >
-                <Image source={PHOTOS[key]} style={styles.photoImg} resizeMode="cover" />
-              </Pressable>
-            ))}
-
-            {todayPhoto && todayPhoto.startsWith('http') && (
-              <View
-                style={[
-                  styles.photoSwatch,
-                  { borderColor: colors.line, borderWidth: 3, borderColor: colors.ink },
-                ]}
-              >
-                <Image source={{ uri: todayPhoto }} style={styles.photoImg} resizeMode="cover" />
-              </View>
-            )}
-
-            <Pressable
-              onPress={pickCustomPhoto}
-              disabled={uploadingPhoto}
-              style={[
-                styles.photoSwatch,
-                { borderColor: colors.line, alignItems: 'center', justifyContent: 'center' },
-              ]}
-            >
-              {uploadingPhoto ? (
-                <ActivityIndicator color={colors.accent} />
-              ) : (
-                <Text style={{ color: colors.muted, fontSize: 24 }}>+</Text>
-              )}
-            </Pressable>
           </View>
         </View>
 
@@ -336,7 +262,4 @@ let styles = StyleSheet.create({
   signout: { borderWidth: 1, borderRadius: 14, paddingVertical: 15, alignItems: 'center', marginTop: 12 },
   signoutText: { fontSize: 14, fontWeight: '700' },
   bgSwatch: { width: 44, height: 56, borderRadius: 10, borderWidth: 1 },
-  photoRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 12 },
-  photoSwatch: { width: 64, height: 64, borderRadius: 12, borderWidth: 1, overflow: 'hidden' },
-  photoImg: { width: '100%', height: '100%' },
 });
