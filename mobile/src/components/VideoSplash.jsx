@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useRef } from 'react';
-import { Animated, Pressable, StyleSheet } from 'react-native';
+import { Animated, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { useEventListener } from 'expo';
 
 export default function VideoSplash({ onReady, onDone }) {
+  const { width, height } = useWindowDimensions();
+  const videoW = Math.min(width, (height * 9) / 16);
+  const videoH = (videoW * 16) / 9;
   const opacity = useRef(new Animated.Value(1)).current;
   const finished = useRef(false);
 
@@ -36,14 +39,16 @@ export default function VideoSplash({ onReady, onDone }) {
 
   return (
     <Animated.View style={[styles.root, { opacity }]}>
-      <Pressable style={StyleSheet.absoluteFill} onPress={finish}>
+      <Pressable style={styles.fill} onPress={finish}>
+        <View style={{ flex: 1, backgroundColor: '#3a0045' }} />
         <VideoView
           player={player}
-          style={StyleSheet.absoluteFill}
-          contentFit="cover"
+          style={{ width: videoW, height: videoH, alignSelf: 'center' }}
+          contentFit="contain"
           nativeControls={false}
           onFirstFrameRender={onReady}
         />
+        <View style={{ flex: 1, backgroundColor: '#e246fc' }} />
       </Pressable>
     </Animated.View>
   );
@@ -55,4 +60,5 @@ const styles = StyleSheet.create({
     backgroundColor: '#3a0045',
     zIndex: 9999,
   },
+  fill: { flex: 1 },
 });
