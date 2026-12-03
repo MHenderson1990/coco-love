@@ -254,6 +254,11 @@ export default function HomeScreen({ navigation }) {
       ? 'Show up for yourself today to keep going'
       : 'Start your streak today';
 
+  // long messages step down in size so the card doesn't get huge
+  let quoteLen = (affirmation?.text || '').replace(/\*+/g, '').length;
+  let quoteSize = quoteLen <= 90 ? 25 : quoteLen <= 160 ? 21 : 18;
+  let quoteLine = Math.round(quoteSize * 1.32);
+
   return (
     <SafeAreaView style={styles.wrap} edges={['top']}>
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
@@ -336,7 +341,7 @@ export default function HomeScreen({ navigation }) {
             <View style={[styles.glow, { backgroundColor: colors.glow }]} />
             <Text style={styles.quoteTag}>✦ DAILY GEM</Text>
             <RichText
-              style={styles.quoteText}
+              style={[styles.quoteText, { fontSize: quoteSize, lineHeight: quoteLine }]}
               text={affirmation?.text || 'Peace and love, friend.'}
               fonts={FONTS}
             />
