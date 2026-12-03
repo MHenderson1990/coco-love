@@ -84,17 +84,7 @@ export default function JournalComposer({ colors, isPaid, onCreated, onUpgrade }
         { backgroundColor: colors.surface, borderColor: focused ? colors.accent : colors.line },
       ]}
     >
-      <TextInput
-        style={[styles.input, { color: colors.ink }]}
-        placeholder="What is on your heart today?"
-        placeholderTextColor={colors.muted}
-        multiline
-        value={text}
-        onChangeText={setText}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-      />
-
+      <Text style={[styles.label, { color: colors.ink }]}>How do you feel?</Text>
       <View style={styles.moods}>
         {MOODS.map((m) => (
           <Pressable
@@ -106,26 +96,38 @@ export default function JournalComposer({ colors, isPaid, onCreated, onUpgrade }
             ]}
             onPress={() => setMood(mood === m ? null : m)}
           >
-            <Text style={{ fontSize: 18 }}>{m}</Text>
+            <Text style={{ fontSize: 22 }}>{m}</Text>
           </Pressable>
         ))}
       </View>
 
+      <Text style={[styles.label, { color: colors.ink }]}>What's on your heart?</Text>
+      <TextInput
+        style={[styles.input, { color: colors.ink, borderColor: colors.line }]}
+        placeholder="Start writing…"
+        placeholderTextColor={colors.muted}
+        multiline
+        value={text}
+        onChangeText={setText}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+      />
+
       {isPaid ? (
         voiceNote ? (
           <View style={[styles.voiceChip, { backgroundColor: colors.bg, borderColor: colors.accent }]}>
-            <Text style={{ color: colors.ink, fontSize: 13, fontWeight: '600' }}>🎙 Voice note attached</Text>
+            <Text style={[styles.chipText, { color: colors.ink }]}>🎙 Voice note attached</Text>
             <Pressable
               onPress={() => { journalApi.destroyVoice(voiceNote.key); setVoiceNote(null); }}
               hitSlop={8}
             >
-              <Text style={{ color: colors.muted, fontSize: 13, fontWeight: '600' }}>Remove</Text>
+              <Text style={[styles.chipText, { color: colors.muted }]}>Remove</Text>
             </Pressable>
           </View>
         ) : voiceBusy ? (
           <View style={[styles.voiceChip, { backgroundColor: colors.bg, borderColor: colors.line }]}>
             <ActivityIndicator color={colors.accent} />
-            <Text style={{ color: colors.muted, fontSize: 13 }}>Saving voice…</Text>
+            <Text style={[styles.chipText, { color: colors.muted }]}>Saving voice…</Text>
           </View>
         ) : (
           <VoiceRecorder
@@ -149,7 +151,7 @@ export default function JournalComposer({ colors, isPaid, onCreated, onUpgrade }
           onPress={onUpgrade}
         >
           <Ionicons name="mic-outline" size={16} color={colors.muted} />
-          <Text style={{ color: colors.muted, fontSize: 12.5, fontWeight: '600' }}>Voice note</Text>
+          <Text style={[styles.chipText, { color: colors.muted }]}>Voice note</Text>
           <Ionicons name="lock-closed" size={12} color={colors.muted} />
         </Pressable>
       )}
@@ -166,12 +168,17 @@ export default function JournalComposer({ colors, isPaid, onCreated, onUpgrade }
 }
 
 let styles = StyleSheet.create({
-  card: { borderWidth: 1, borderRadius: 18, padding: 14, gap: 12 },
-  input: { fontSize: 15, lineHeight: 22, minHeight: 84, textAlignVertical: 'top', padding: 0 },
-  moods: { flexDirection: 'row', gap: 8 },
-  moodBtn: { width: 38, height: 38, borderRadius: 19, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  card: { borderWidth: 1, borderRadius: 18, padding: 16, gap: 12 },
+  label: { fontSize: 17, fontFamily: 'PlayfairDisplay_500Medium' },
+  moods: { flexDirection: 'row', justifyContent: 'space-between' },
+  moodBtn: { width: 46, height: 46, borderRadius: 23, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  input: {
+    fontSize: 15, lineHeight: 22, minHeight: 84, textAlignVertical: 'top',
+    borderWidth: 1, borderRadius: 12, padding: 12,
+  },
   voiceChip: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderWidth: 1, borderRadius: 12, padding: 14 },
   lockChip: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 8, borderWidth: 1, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14 },
-  saveBtn: { borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
+  chipText: { fontSize: 13, fontWeight: '600' },
+  saveBtn: { borderRadius: 999, paddingVertical: 13, alignItems: 'center' },
   saveText: { color: '#fff', fontSize: 14, fontWeight: '700' },
 });

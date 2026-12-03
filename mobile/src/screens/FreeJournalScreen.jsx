@@ -377,7 +377,7 @@ function EntryModal({ visible, mode, entry, colors, isPaid, onClose, onCreated, 
 let styles = StyleSheet.create({
   wrap: { flex: 1, paddingHorizontal: 22 },
   headerRow: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 12, marginBottom: 16 },
-  title: { fontSize: 24, fontWeight: '500', letterSpacing: -0.4 },
+  title: { fontSize: 26, fontFamily: 'PlayfairDisplay_500Medium', letterSpacing: -0.4 },
   sub: { fontSize: 13.5, marginTop: 5 },
   newBtn: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: 20, marginTop: 4 },
   newBtnText: { fontSize: 13, fontWeight: '700' },
