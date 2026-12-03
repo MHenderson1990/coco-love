@@ -170,7 +170,8 @@ export default function HomeScreen({ navigation }) {
     if (!text) return;
     if (Platform.OS === 'ios') {
       widgetStorage.set('widgetLastRevealedText', text);
-      let isPinned = widgetStorage.get('widgetIsPinned');
+      const pinnedRaw = widgetStorage.get('widgetIsPinned');
+      const isPinned = pinnedRaw === 1 || pinnedRaw === '1' || pinnedRaw === true;
       if (!isPinned) widgetStorage.set('widgetAffirmationText', text);
       ExtensionStorage.reloadWidget();
     } else if (Platform.OS === 'android') {
