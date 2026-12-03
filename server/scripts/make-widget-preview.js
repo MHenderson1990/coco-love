@@ -1,41 +1,30 @@
-// Run from the server folder: node scripts/make-widget-preview.js
+// one-off: draws the Android widget picker preview (the gradient card)
 const sharp = require('sharp');
 const path = require('path');
 
 const W = 900;
 const H = 600;
-const R = 48;
-const assets = path.join(__dirname, '../../mobile/assets');
-const FONT = 'Helvetica, Arial, sans-serif';
-
-function line(y, text, extra) {
-  return `<text x="${W / 2}" y="${y}" text-anchor="middle" font-family="${FONT}" font-size="48" ${extra}>${text}</text>`;
-}
-
-const l1 = 'Your peace is a priority,';
-const l2 = 'not a luxury.';
+const out = path.join(__dirname, '../../mobile/assets/widget-preview.png');
 
 const svg = `
-<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <filter id="blur"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#432175"/>
+      <stop offset="1" stop-color="#241142"/>
+    </linearGradient>
+    <clipPath id="r"><rect width="${W}" height="${H}" rx="56" ry="56"/></clipPath>
   </defs>
-  <g filter="url(#blur)" opacity="0.6">
-    ${line(H / 2 - 12, l1, 'fill="#000"')}
-    ${line(H / 2 + 52, l2, 'fill="#000"')}
+  <g clip-path="url(#r)">
+    <rect width="${W}" height="${H}" fill="url(#g)"/>
+    <circle cx="${W - 120}" cy="60" r="300" fill="#B687FF" fill-opacity="0.28"/>
+    <text x="64" y="110" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="5" fill="#ffffff" fill-opacity="0.85">DAILY GEM</text>
+    <text font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#ffffff">
+      <tspan x="64" y="250">Your peace is a priority,</tspan>
+      <tspan x="64" y="330">not a luxury.</tspan>
+    </text>
+    <text x="64" y="520" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="600" fill="#ffffff" fill-opacity="0.86">— Coco Love</text>
   </g>
-  ${line(H / 2 - 14, l1, 'fill="#fff"')}
-  ${line(H / 2 + 50, l2, 'fill="#fff"')}
 </svg>`;
 
-const mask = Buffer.from(
-  `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" rx="${R}" ry="${R}" fill="#fff"/></svg>`
-);
-
-sharp(path.join(assets, 'sage.png'))
-  .resize(W, H, { fit: 'cover', position: 'centre' })
-  .composite([{ input: Buffer.from(svg) }, { input: mask, blend: 'dest-in' }])
-  .png()
-  .toFile(path.join(assets, 'widget-preview.png'))
-  .then(() => console.log('Wrote mobile/assets/widget-preview.png'))
-  .catch((err) => { console.error(err); process.exit(1); });
+sharp(Buffer.from(svg)).png().toFile(out).then(() => console.log('wrote', out));
