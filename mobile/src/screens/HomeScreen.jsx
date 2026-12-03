@@ -67,17 +67,21 @@ function addDays(key, n) {
   return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}-${String(t.getUTCDate()).padStart(2, '0')}`;
 }
 
-function Chip({ icon, label, onPress, active, colors }) {
+function Chip({ icon, label, onPress, active, colors, iconOnly }) {
   return (
     <Pressable
       onPress={onPress}
+      accessibilityLabel={label}
       style={[
         styles.chip,
+        iconOnly && styles.chipIcon,
         { backgroundColor: active ? colors.accentSoft : colors.surface, borderColor: active ? colors.accent : colors.line },
       ]}
     >
-      <Ionicons name={icon} size={14} color={active ? colors.accent : colors.muted} />
-      <Text style={[styles.chipText, { color: active ? colors.accent : colors.muted }]}>{label}</Text>
+      <Ionicons name={icon} size={iconOnly ? 16 : 14} color={active ? colors.accent : colors.muted} />
+      {iconOnly ? null : (
+        <Text style={[styles.chipText, { color: active ? colors.accent : colors.muted }]}>{label}</Text>
+      )}
     </Pressable>
   );
 }
@@ -341,8 +345,8 @@ export default function HomeScreen({ navigation }) {
           <View style={styles.chipRow}>
             <Chip colors={colors} icon="create-outline" label="Add to journal" onPress={() => affirmation && setJournalOpen(true)} />
             <Chip colors={colors} icon="heart-outline" label="More like this" onPress={handleMore} />
-            <Chip colors={colors} icon={saved ? 'bookmark' : 'bookmark-outline'} label={saved ? 'Saved' : 'Save'} active={saved} onPress={handleSave} />
-            <Chip colors={colors} icon="share-outline" label="Share" onPress={handleShare} />
+            <Chip colors={colors} iconOnly icon={saved ? 'bookmark' : 'bookmark-outline'} label={saved ? 'Saved' : 'Save'} active={saved} onPress={handleSave} />
+            <Chip colors={colors} iconOnly icon="share-outline" label="Share" onPress={handleShare} />
           </View>
         </View>
 
@@ -475,8 +479,9 @@ let styles = StyleSheet.create({
   quoteTag: { fontSize: 11, fontWeight: '700', letterSpacing: 1.6, color: 'rgba(255,255,255,0.85)', marginBottom: 14 },
   quoteText: { fontSize: 25, lineHeight: 33, color: '#fff', fontFamily: 'PlayfairDisplay_500Medium', marginBottom: 16 },
   quoteAuthor: { fontSize: 14, fontWeight: '600', color: 'rgba(255,255,255,0.86)' },
-  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 7, paddingHorizontal: 13, borderRadius: 999, borderWidth: 1 },
+  chipRow: { flexDirection: 'row', gap: 8 },
+  chip: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 32, paddingHorizontal: 13, borderRadius: 999, borderWidth: 1 },
+  chipIcon: { width: 32, paddingHorizontal: 0 },
   chipText: { fontSize: 12.5, fontWeight: '600' },
   sectionHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 12 },
   sectionTitle: { fontSize: 22, fontFamily: 'PlayfairDisplay_500Medium' },
