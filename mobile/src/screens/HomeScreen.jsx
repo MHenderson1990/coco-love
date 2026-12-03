@@ -92,6 +92,9 @@ export default function HomeScreen({ navigation }) {
   let { user } = useAuth();
   let [me, setMe] = useState(user);
   let [checking, setChecking] = useState(false);
+  let [meLoaded, setMeLoaded] = useState(false);
+  let [tick, setTick] = useState(0);
+  let checkingRef = useRef(false);
   let [affirmation, setAffirmation] = useState(null);
   let [saved, setSaved] = useState(false);
   let [journalOpen, setJournalOpen] = useState(false);
@@ -102,6 +105,8 @@ export default function HomeScreen({ navigation }) {
     try {
       let res = await authApi.getMe();
       setMe(res?.user || res);
+      setMeLoaded(true);
+      setTick((t) => t + 1);
     } catch (err) {
       // offline: keep what we have
     }
@@ -200,11 +205,18 @@ export default function HomeScreen({ navigation }) {
         }, 600);
       }
     } catch (err) {
-      Alert.alert('Could not check in', 'Try again in a moment.');
+      // offline: we'll try again the next time the app opens
     } finally {
       setChecking(false);
     }
   }
+
+// opening the app for the day is the check-in
+  useEffect(() => {
+    if (!meLoaded || !affirmation || doneToday || checkingRef.current) return;
+    checkingRef.current = true;
+    handleCheckIn().finally(() => { checkingRef.current = false; });
+  }, [tick, affirmation?._id]);
 
   async function handleSave() {
     if (!affirmation) return;
@@ -251,7 +263,7 @@ export default function HomeScreen({ navigation }) {
   let subText = doneToday
     ? 'You showed up today'
     : streak > 0
-      ? 'Show up for yourself today to keep going'
+      ? 'Keep showing up for yourself'
       : 'Start your streak today';
 
   // long messages step down in size so the card doesn't get huge
@@ -265,7 +277,8 @@ export default function HomeScreen({ navigation }) {
         <AnnouncementBanner onPress={() => navigation.navigate('Announcements')} />
 
         <Text style={[styles.greeting, { color: colors.ink }]}>
-          Peace and love, {me.name}.
+          Peace and love,{' '}
+          <Text style={{ fontFamily: 'PlayfairDisplay_400Regular_Italic' }}>{me.name}</Text>.
         </Text>
 
         {/* streak card */}
@@ -282,21 +295,6 @@ export default function HomeScreen({ navigation }) {
                 <Text style={[styles.streakSub, { color: colors.muted }]}>{subText}</Text>
               </View>
             </View>
-
-            <Pressable
-              onPress={handleCheckIn}
-              disabled={doneToday || checking}
-              style={[
-                styles.checkBtn,
-                doneToday
-                  ? { backgroundColor: colors.accentSoft, borderColor: colors.accent, borderWidth: 1 }
-                  : { backgroundColor: colors.accent, opacity: checking ? 0.6 : 1 },
-              ]}
-            >
-              <Text style={[styles.checkText, { color: doneToday ? colors.accent : '#fff' }]}>
-                {doneToday ? 'Checked in ✓' : 'Check In Today'}
-              </Text>
-            </Pressable>
           </View>
 
           <View style={styles.week}>
@@ -360,7 +358,7 @@ export default function HomeScreen({ navigation }) {
         {media.length > 0 ? (
           <View>
             <View style={styles.sectionHead}>
-              <Text style={[styles.sectionTitle, { color: colors.ink }]}>Poems & Sessions</Text>
+              <Text style={[styles.sectionTitle, { color: colors.ink }]}>Poetry & Other Content</Text>
               <Pressable onPress={() => navigation.navigate('Watch')} hitSlop={8}>
                 <Text style={[styles.sectionLink, { color: colors.accent }]}>View All →</Text>
               </Pressable>
