@@ -463,7 +463,7 @@ let styles = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: 'transparent' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   body: { paddingHorizontal: 22, paddingTop: 12, paddingBottom: 28, gap: 22 },
-  greeting: { fontSize: 22, lineHeight: 28, fontFamily: 'PlayfairDisplay_700Bold' },
+  greeting: { fontSize: 22, lineHeight: 28, fontFamily: 'PlayfairDisplay_400Regular' },
   card: { borderWidth: 1, borderRadius: 24, padding: 18 },
   streakTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 16 },
   streakLeft: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
