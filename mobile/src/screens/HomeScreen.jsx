@@ -38,7 +38,7 @@ function labelOf(item) {
   return item.kind === 'video' ? (item.description || item.title) : (item.title || item.description);
 }
 
-// featured audio, featured video, then the newest, up to 3
+// featured audio, featured video
 function pickHome(videos, audio) {
   let all = [
     ...videos.map((v) => ({ ...v, kind: 'video' })),
@@ -49,11 +49,7 @@ function pickHome(videos, audio) {
   let fv = all.find((i) => i.kind === 'video' && i.featured);
   if (fa) picks.push(fa);
   if (fv) picks.push(fv);
-  for (let item of all) {
-    if (picks.length >= 3) break;
-    if (!picks.includes(item)) picks.push(item);
-  }
-  return picks.slice(0, 3);
+  return picks;
 }
 
 // "YYYY-MM-DD" for a moment in a given time zone
@@ -420,7 +416,7 @@ export default function HomeScreen({ navigation }) {
             onPress={() => Linking.openURL(LINKS.website).catch(() => Alert.alert('Could not open link'))}
           >
             <Ionicons name="globe-outline" size={16} color="#fff" />
-            <Text style={styles.webBtnText}>Visit Website</Text>
+            <Text style={styles.webBtnText}>{'Visit Coco\u2019s House of Love'}</Text>
           </Pressable>
 
           <View style={styles.socialRow}>
@@ -459,7 +455,7 @@ let styles = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: 'transparent' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   body: { paddingHorizontal: 22, paddingTop: 12, paddingBottom: 28, gap: 22 },
-  greeting: { fontSize: 30, lineHeight: 36, fontFamily: 'PlayfairDisplay_700Bold' },
+  greeting: { fontSize: 22, lineHeight: 28, fontFamily: 'PlayfairDisplay_700Bold' },
   card: { borderWidth: 1, borderRadius: 24, padding: 18 },
   streakTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 16 },
   streakLeft: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
