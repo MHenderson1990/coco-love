@@ -20,7 +20,8 @@ import ThemedBackground from './src/components/ThemedBackground';
 import RewardScreen from './src/screens/RewardScreen';
 import ResetPasswordScreen from './src/screens/ResetPasswordScreen';
 import LoadingScreen from './src/screens/LoadingScreen';
-import AnimatedSplashScreen from './src/components/AnimatedSplashScreen';
+import VideoSplash from './src/components/VideoSplash';
+import * as SplashScreen from 'expo-splash-screen';
 import SavedScreen from './src/screens/SavedScreen';
 import { useFonts, Lora_400Regular, Lora_400Regular_Italic, Lora_700Bold } from '@expo-google-fonts/lora';
 import { BebasNeue_400Regular } from '@expo-google-fonts/bebas-neue';
@@ -36,6 +37,7 @@ import MembersScreen from './src/screens/MembersScreen';
 import useTimezoneSync from './src/hooks/useTimezoneSync';
 
 let Stack = createNativeStackNavigator();
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -63,15 +65,9 @@ function Root() {
   usePushToken(user); // ← registers for push once the app is up
   useTimezoneSync(user);
 
-  if (loading || !fontsLoaded) {
-    return <LoadingScreen />;
-  }
+  const ready = !loading && fontsLoaded;
 
-  if (!splashDone) {
-    return <AnimatedSplashScreen onFinish={() => setSplashDone(true)} />;
-  }
-
-  return (
+  const app = (
     <ThemedBackground>
       <NavigationContainer>
         <Stack.Navigator screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
@@ -102,6 +98,21 @@ function Root() {
         </Stack.Navigator>
       </NavigationContainer>
     </ThemedBackground>
+  );
+
+  return (
+    <View style={{ flex: 1 }}>
+      {ready ? app : <LoadingScreen />}
+      {!splashDone && (
+        <VideoSplash
+          onReady={() => SplashScreen.hideAsync().catch(() => {})}
+          onDone={() => {
+            SplashScreen.hideAsync().catch(() => {});
+            setSplashDone(true);
+          }}
+        />
+      )}
+    </View>
   );
 }
 

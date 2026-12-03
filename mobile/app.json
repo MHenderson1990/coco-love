@@ -9,9 +9,9 @@
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-blank.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#281964"
+      "image": "./assets/splash/splash-gradient.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#3a0045"
     },
     "ios": {
       "supportsTablet": true,
@@ -28,7 +28,7 @@
         ]
       }
     },
-    "android": {
+  "android": {
   "adaptiveIcon": {
     "foregroundImage": "./assets/adaptive-icon.png",
     "backgroundColor": "#281964"
