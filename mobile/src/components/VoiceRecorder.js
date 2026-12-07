@@ -140,19 +140,24 @@ function Playback({ uri, colors, onRerecord, onDiscard, onSave }) {
       </View>
 
       <View style={styles.reviewRow}>
-        <Pressable onPress={onDiscard} hitSlop={8}>
-          <Text style={[styles.discard, { color: colors.muted }]}>Discard</Text>
-        </Pressable>
-
-        <Pressable onPress={onRerecord} hitSlop={8}>
-          <Text style={[styles.reRec, { color: colors.accent }]}>Re-record</Text>
-        </Pressable>
-        <ShareVoiceButton source={{ uri }} label="Save" />
-
-        <Pressable style={[styles.useBtn, { backgroundColor: colors.accent }]} onPress={() => onSave(Math.round(dur * 1000))}>
-          <Text style={[styles.useText, { color: colors.surface }]}>Use recording</Text>
-        </Pressable>
+        <View style={styles.reviewCell}>
+          <Pressable onPress={onDiscard} hitSlop={8}>
+            <Text style={[styles.discard, { color: colors.muted }]}>Discard</Text>
+          </Pressable>
+        </View>
+        <View style={styles.reviewCell}>
+          <Pressable onPress={onRerecord} hitSlop={8}>
+            <Text style={[styles.reRec, { color: colors.accent }]}>Re-record</Text>
+          </Pressable>
+        </View>
+        <View style={styles.reviewCell}>
+          <ShareVoiceButton source={{ uri }} label="Save" />
+        </View>
       </View>
+
+      <Pressable style={[styles.useBtn, { backgroundColor: colors.accent }]} onPress={() => onSave(Math.round(dur * 1000))}>
+        <Text style={[styles.useText, { color: colors.surface }]}>Keep</Text>
+      </Pressable>
     </View>
   );
 }
@@ -180,8 +185,9 @@ let styles = StyleSheet.create({
   hint: { fontSize: 12, marginTop: 12 },
   reviewRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', alignSelf: 'stretch', marginTop: 16 },
   reRec: { fontSize: 13, fontWeight: '600' },
-  useBtn: { paddingHorizontal: 18, paddingVertical: 10, borderRadius: 20 },
-  useText: { fontSize: 13, fontWeight: '700' },
+  useBtn: { alignSelf: 'stretch', alignItems: 'center', paddingVertical: 13, borderRadius: 24, marginTop: 14 },
+  useText: { fontSize: 15, fontWeight: '700' },
+  reviewCell: { flex: 1, alignItems: 'center' },
   wave: { flexDirection: 'row', alignItems: 'center', gap: 2, height: 46, marginBottom: 12 },
   discard: { fontSize: 13, fontWeight: '600' },
 });
