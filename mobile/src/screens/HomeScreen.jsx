@@ -271,11 +271,9 @@ export default function HomeScreen({ navigation }) {
     );
   }
 
-  let subText = doneToday
-    ? 'You showed up today'
-    : streak > 0
-      ? 'Keep showing up for yourself'
-      : 'Start your streak today';
+  let subText = doneToday || streak > 0
+    ? 'Keep showing up for yourself'
+    : 'Start your streak today';
 
   // long messages step down in size so the card doesn't get huge
   let quoteLen = (affirmation?.text || '').replace(/\*+/g, '').length;
