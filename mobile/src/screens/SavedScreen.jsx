@@ -68,7 +68,15 @@ export default function SavedScreen({ navigation }) {
 
       requestWidgetUpdate({
         widgetName: 'TodayAffirmation',
-        renderWidget: () => <TodayAffirmationWidget text={newText} gradA={gradA} gradB={gradB} />,
+        renderWidget: (info) => (
+          <TodayAffirmationWidget
+            text={newText}
+            gradA={gradA}
+            gradB={gradB}
+            width={info?.width}
+            height={info?.height}
+          />
+        ),
       });
     }
   }

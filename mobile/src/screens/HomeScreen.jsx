@@ -182,8 +182,14 @@ export default function HomeScreen({ navigation }) {
       let { gradA, gradB } = await loadWidgetColors();
       requestWidgetUpdate({
         widgetName: 'TodayAffirmation',
-        renderWidget: () => (
-          <TodayAffirmationWidget text={displayText} gradA={gradA} gradB={gradB} />
+        renderWidget: (info) => (
+          <TodayAffirmationWidget
+            text={displayText}
+            gradA={gradA}
+            gradB={gradB}
+            width={info?.width}
+            height={info?.height}
+          />
         ),
       });
     }
