@@ -172,15 +172,6 @@ export default function WatchScreen({ navigation, route }) {
         </View>
       ) : (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 24 }}>
-          {featured ? (
-            <Pressable style={styles.featWrap} onPress={() => open(featured)}>
-              <Thumb item={featured} size={width - 44} colors={colors} big />
-              <View style={styles.featBand}>
-                <Text style={styles.featLabel}>Featured</Text>
-                <Text style={styles.featTitle} numberOfLines={2}>{labelOf(featured)}</Text>
-              </View>
-            </Pressable>
-          ) : null}
 
           {EXPLORE_CATEGORIES.map((cat) => {
             let list = inSection.filter((i) => (i.category || 'More') === cat);
@@ -189,7 +180,7 @@ export default function WatchScreen({ navigation, route }) {
               <View key={cat} style={{ marginBottom: 20 }}>
                 <View style={styles.rowHeadWrap}>
                   <Text style={[styles.rowHead, { color: colors.ink, marginBottom: 0 }]}>{cat}</Text>
-                  {list.length > 2 ? (
+                  {list.length > 3 ? (
                     <Pressable onPress={() => setSeeAll(cat)} hitSlop={8}>
                       <Text style={{ color: colors.accent, fontSize: 13, fontWeight: '600' }}>See all</Text>
                     </Pressable>
@@ -201,7 +192,7 @@ export default function WatchScreen({ navigation, route }) {
                   style={{ flexGrow: 0, marginHorizontal: -22 }}
                   contentContainerStyle={{ gap: 12, paddingHorizontal: 22 }}
                 >
-                  {list.map((item) => (
+                  {list.slice(0, 3).map((item) => (
                     <Pressable key={`${item.kind}-${item._id}`} style={{ width: CARD }} onPress={() => open(item)}>
                       <Thumb item={item} size={CARD} colors={colors} />
                       <Text style={[styles.cap, { color: colors.ink }]} numberOfLines={2}>
