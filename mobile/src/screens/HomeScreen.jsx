@@ -285,10 +285,7 @@ export default function HomeScreen({ navigation }) {
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
         <AnnouncementBanner onPress={() => navigation.navigate('Announcements')} />
 
-        <Text style={[styles.greeting, { color: colors.ink }]}>
-          Peace and love,{' '}
-          <Text style={{ fontFamily: 'PlayfairDisplay_400Regular_Italic' }}>{me.name}</Text>.
-        </Text>
+        
 
         {/* streak card */}
         <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
@@ -336,6 +333,11 @@ export default function HomeScreen({ navigation }) {
             })}
           </View>
         </View>
+
+        <Text style={[styles.greeting, { color: colors.ink }]}>
+          Peace and love,{' '}
+          <Text style={{ fontFamily: 'PlayfairDisplay_400Regular_Italic' }}>{me.name}</Text>.
+        </Text>
 
         {/* daily gem */}
         <View style={{ gap: 10 }}>
@@ -452,7 +454,7 @@ export default function HomeScreen({ navigation }) {
             ))}
           </View>
         </View>
-        
+
         <View style={styles.brandWrap}>
             <Text style={[styles.brand, { color: colors.muted }]}>
               LOVE <Text style={{ color: colors.accent }}>G.E.M.S.</Text>
@@ -479,7 +481,7 @@ let styles = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: 'transparent' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   body: { paddingHorizontal: 22, paddingTop: 12, paddingBottom: 28, gap: 22 },
-  greeting: { fontSize: 22, lineHeight: 28, fontFamily: 'PlayfairDisplay_400Regular' },
+  greeting: { fontSize: 22, lineHeight: 28, fontFamily: 'PlayfairDisplay_400Regular', marginBottom: -8 },
   card: { borderWidth: 1, borderRadius: 24, padding: 18 },
   streakTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 16 },
   streakLeft: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
