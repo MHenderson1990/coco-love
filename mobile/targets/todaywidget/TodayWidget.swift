@@ -38,6 +38,7 @@ struct AffirmationEntry: TimelineEntry {
   let gradA: String
   let gradB: String
   let glow: String
+  let glowAlpha: Double
 }
 
 struct Provider: TimelineProvider {
@@ -50,7 +51,8 @@ struct Provider: TimelineProvider {
       isPinned: false,
       gradA: "432175",
       gradB: "241142",
-      glow: "B687FF"
+      glow: "B687FF",
+      glowAlpha: 0.28
     )
   }
 
@@ -72,7 +74,11 @@ struct Provider: TimelineProvider {
       isPinned: defaults?.bool(forKey: "widgetIsPinned") ?? false,
       gradA: defaults?.string(forKey: "widgetGradA") ?? "432175",
       gradB: defaults?.string(forKey: "widgetGradB") ?? "241142",
-      glow: defaults?.string(forKey: "widgetGlow") ?? "B687FF"
+      glow: defaults?.string(forKey: "widgetGlow") ?? "B687FF",
+      glowAlpha: {
+        let a = defaults?.double(forKey: "widgetGlowAlpha") ?? 0
+        return a > 0 ? a : 0.28
+      }()
     )
   }
 }
@@ -100,7 +106,7 @@ struct TodayWidgetEntryView: View {
           endPoint: .bottomTrailing
         )
         Circle()
-          .fill(Color(hex: entry.glow).opacity(0.28))
+          .fill(Color(hex: entry.glow).opacity(entry.glowAlpha))
           .frame(width: geo.size.width * 0.64, height: geo.size.width * 0.64)
           .position(x: geo.size.width * 0.86, y: geo.size.width * 0.09)
       }

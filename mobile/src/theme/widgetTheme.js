@@ -15,6 +15,12 @@ function rgbaToHex(rgba) {
   return m.slice(0, 3).map((n) => Number(n).toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 
+// 'rgba(255,205,225,0.35)' -> 0.35
+function rgbaToAlpha(rgba) {
+  let m = String(rgba).match(/[\d.]+/g);
+  return m && m.length >= 4 ? Number(m[3]) : 0.28;
+}
+
 export function widgetColorsFor(palette) {
   let c = (PALETTES[palette] || PALETTES.purple).light;
   return { gradA: c.gradA, gradB: c.gradB, glow: c.glow };
@@ -35,6 +41,7 @@ export async function syncWidgetTheme(palette) {
       widgetStorage.set('widgetGradA', gradA.replace('#', ''));
       widgetStorage.set('widgetGradB', gradB.replace('#', ''));
       widgetStorage.set('widgetGlow', rgbaToHex(glow));
+      widgetStorage.set('widgetGlowAlpha', rgbaToAlpha(glow));
       ExtensionStorage.reloadWidget();
     } else if (Platform.OS === 'android') {
       await AsyncStorage.setItem('widgetGradA', gradA);
@@ -43,7 +50,15 @@ export async function syncWidgetTheme(palette) {
       let text = await AsyncStorage.getItem('widgetAffirmationText');
       requestWidgetUpdate({
         widgetName: 'TodayAffirmation',
-        renderWidget: () => <TodayAffirmationWidget text={text} gradA={gradA} gradB={gradB} />,
+        renderWidget: (info) => (
+          <TodayAffirmationWidget
+            text={text}
+            gradA={gradA}
+            gradB={gradB}
+            width={info?.width}
+            height={info?.height}
+          />
+        ),
       });
     }
   } catch (err) {
