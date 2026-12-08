@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import {
   View, Text, StyleSheet, ActivityIndicator, Pressable,
   Modal, TextInput, Alert, KeyboardAvoidingView,
+  Animated, PanResponder, ScrollView, Keyboard,
 } from 'react-native';
 import * as favoritesApi from '../api/favorites';
 import * as journalApi from '../api/journal';
@@ -27,6 +28,24 @@ export default function MessageSheet({ affirmation, colors, onClose }) {
     if (!savedRef.current && voiceNote?.key) journalApi.destroyVoice(voiceNote.key);
     onClose();
   }
+
+  let closeRef = useRef(handleClose);
+  closeRef.current = handleClose;
+  let translateY = useRef(new Animated.Value(0)).current;
+  let pan = useRef(
+    PanResponder.create({
+      onMoveShouldSetPanResponder: (_, g) => g.dy > 6 && Math.abs(g.dy) > Math.abs(g.dx),
+      onPanResponderMove: (_, g) => { if (g.dy > 0) translateY.setValue(g.dy); },
+      onPanResponderRelease: (_, g) => {
+        if (g.dy > 90 || g.vy > 0.8) {
+          Keyboard.dismiss();
+          closeRef.current();
+        } else {
+          Animated.spring(translateY, { toValue: 0, useNativeDriver: true }).start();
+        }
+      },
+    })
+  ).current;
 
   async function save() {
     if (!affirmation || saved) return;
@@ -64,13 +83,21 @@ export default function MessageSheet({ affirmation, colors, onClose }) {
     <Modal visible={!!affirmation} animationType="slide" transparent onRequestClose={handleClose}>
       <KeyboardAvoidingView style={styles.sheetWrap} behavior="padding">
         <Pressable style={styles.backdrop} onPress={handleClose} />
-        <View style={[styles.sheet, { backgroundColor: colors.surface }]}>
-          <View style={styles.sheetHead}>
-            <Text style={[styles.sheetTitle, { color: colors.ink }]}>Message</Text>
-            <Pressable onPress={handleClose}>
-              <Text style={{ color: colors.muted, fontSize: 20 }}>✕</Text>
-            </Pressable>
+        <Animated.View style={[styles.sheet, { backgroundColor: colors.surface, transform: [{ translateY }] }]}>
+          <View {...pan.panHandlers}>
+            <View style={[styles.grabber, { backgroundColor: colors.line }]} />
+            <View style={styles.sheetHead}>
+              <Text style={[styles.sheetTitle, { color: colors.ink }]}>Message</Text>
+              <Pressable onPress={handleClose} hitSlop={10}>
+                <Text style={{ color: colors.muted, fontSize: 20 }}>✕</Text>
+              </Pressable>
+            </View>
           </View>
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="interactive"
+            showsVerticalScrollIndicator={false}
+          >
 
           <RichText style={[styles.message, { color: colors.ink }]} text={affirmation?.text} fonts={{ bold: 'PlayfairDisplay_700Bold', italic: 'PlayfairDisplay_400Regular_Italic' }} />
 
@@ -156,7 +183,8 @@ export default function MessageSheet({ affirmation, colors, onClose }) {
               {busy ? 'Saving…' : 'Write journal entry'}
             </Text>
           </Pressable>
-        </View>
+        </ScrollView>
+        </Animated.View>
       </KeyboardAvoidingView>
     </Modal>
   );
@@ -165,7 +193,8 @@ export default function MessageSheet({ affirmation, colors, onClose }) {
 let styles = StyleSheet.create({
   sheetWrap: { flex: 1, justifyContent: 'flex-end' },
   backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.35)' },
-  sheet: { borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 22, paddingBottom: 34 },
+  sheet: { borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 22, paddingBottom: 34, maxHeight: '92%' },
+  grabber: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, marginBottom: 12 },
   sheetHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 },
   sheetTitle: { fontSize: 18, fontWeight: '600' },
   message: { fontSize: 17, lineHeight: 25, marginBottom: 16, fontFamily: 'PlayfairDisplay_400Regular' },
