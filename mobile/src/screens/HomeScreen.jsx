@@ -272,7 +272,7 @@ export default function HomeScreen({ navigation }) {
   }
 
   let subText = doneToday || streak > 0
-    ? 'Keep showing up for yourself'
+    ? 'Keep showing up for yourself.'
     : 'Start your streak today';
 
   // long messages step down in size so the card doesn't get huge

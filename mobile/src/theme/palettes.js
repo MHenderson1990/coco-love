@@ -18,9 +18,9 @@ let DARK = {
 
 let ACCENTS = {
   pink: {
-    accent: '#D94C84', accentDark: '#B63468',
-    softLight: '#FDE8F1', softDark: 'rgba(217,76,132,0.18)',
-    gradA: '#6E1E44', gradB: '#3A1228', glow: 'rgba(247,134,180,0.28)',
+    accent: '#EA7BA4', accentDark: '#D2618D',
+    softLight: '#FFF1F6', softDark: 'rgba(234,123,164,0.18)',
+    gradA: '#B5527E', gradB: '#7A2F52', glow: 'rgba(255,205,225,0.35)',
   },
   blue: {
     accent: '#3678D6', accentDark: '#255CAE',
@@ -30,7 +30,7 @@ let ACCENTS = {
   green: {
     accent: '#2C8A62', accentDark: '#1F6B4B',
     softLight: '#E4F5ED', softDark: 'rgba(44,138,98,0.20)',
-    gradA: '#1D4E3A', gradB: '#102D21', glow: 'rgba(105,214,165,0.24)',
+    gradA: '#1D4E3A', gradB: '#102D21', glow: 'rgba(168,190,150,0.30)',
   },
   purple: {
     accent: '#8247D8', accentDark: '#652FB5',
