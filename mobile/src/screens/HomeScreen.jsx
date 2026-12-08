@@ -451,11 +451,18 @@ export default function HomeScreen({ navigation }) {
               </Pressable>
             ))}
           </View>
-
-          <Text style={[styles.brand, { color: colors.muted }]}>
-            LOVE <Text style={{ color: colors.accent }}>G.E.M.S.</Text>
-          </Text>
         </View>
+        
+        <View style={styles.brandWrap}>
+            <Text style={[styles.brand, { color: colors.muted }]}>
+              LOVE <Text style={{ color: colors.accent }}>G.E.M.S.</Text>
+            </Text>
+            <Image
+              source={require('../../assets/logo-mark.png')}
+              style={styles.brandLogo}
+              resizeMode="contain"
+            />
+          </View>
       </ScrollView>
 
       <MessageSheet
@@ -525,4 +532,6 @@ let styles = StyleSheet.create({
   socialPill: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 12, borderRadius: 14, borderWidth: 1 },
   socialText: { fontSize: 13.5, fontWeight: '600' },
   brand: { textAlign: 'center', fontSize: 12, fontWeight: '700', letterSpacing: 2 },
+  brandWrap: { alignItems: 'center', gap: 10 },
+  brandLogo: { width: 64, height: 64 },
 });
