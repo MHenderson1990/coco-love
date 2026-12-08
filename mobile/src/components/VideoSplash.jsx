@@ -5,8 +5,8 @@ import { useEventListener } from 'expo';
 
 export default function VideoSplash({ onReady, onDone }) {
   const { width, height } = useWindowDimensions();
-  const videoW = Math.min(width, (height * 9) / 16);
-  const videoH = (videoW * 16) / 9;
+  const videoW = Math.min(width, (height * 1080) / 2340);
+  const videoH = (videoW * 2340) / 1080;
   const opacity = useRef(new Animated.Value(1)).current;
   const finished = useRef(false);
 
